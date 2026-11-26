@@ -1,0 +1,95 @@
+<!--
+call dentist, finish deck for Thursday, groceries, fix leaking tap, email Sam back, book flights, laundry, renew passport...
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyDo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <!-- Sign-in is NOT shown on first visit. It only appears when the user chooses to save. -->
+    <div id="saveModal" class="gate-overlay" style="display:none;">
+        <div class="gate-card">
+            <button id="closeSaveModal" class="modal-close" aria-label="Close">×</button>
+            <h2>Save your plan</h2>
+            <p>Your plan is ready. Sign in to save it to your DailyDo account and access it again later.</p>
+
+            <div id="g_id_onload"
+                data-client_id="215614999054-8seuea0iui18ic4cvnnlp6ko707f1tck.apps.googleusercontent.com"
+                data-callback="handleCredentialResponse"></div>
+            <div class="g_id_signin"></div>
+
+            <div id="authStatus" class="status-line" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="shell">
+        <div class="topbar">
+            <div class="wordmark">DailyDo</div>
+
+            <button class="plan-pill" id="planPill" type="button" title="Account">
+                <span id="signedOutLabel">Sign in</span>
+                <img src="" alt="Profile" id="profile-picture"
+                     class="profile-picture" referrerpolicy="no-referrer">
+                <span id="signedInLabel" style="display:none;"></span>
+            </button>
+        </div>
+
+        <div class="dump-card">
+            <h1>Empty your head here</h1>
+            <p class="sub">Write it all down, in any order. We'll turn the chaos into something you can actually act on.</p>
+
+            <textarea id="dumpBox"
+                placeholder="call dentist, finish deck for Thursday, groceries, fix leaking tap, email Sam back, book flights, laundry, renew passport..."></textarea>
+
+            <div class="dump-actions">
+                <button class="btn-primary" id="organizeBtn" style="width:auto;">Organize it</button>
+            </div>
+
+            <div class="status-line" id="status" style="display:none;"></div>
+        </div>
+
+        <div class="upgrade-banner" id="upgradeBanner">
+            <p><strong>You've used all your free organizes</strong>Upgrade for unlimited use.</p>
+            <button class="btn-amber" id="upgradeBtn">Upgrade — ₹399</button>
+        </div>
+
+        <div class="tree-card">
+            <div class="tree-heading-row">
+                <h2>Your next steps</h2>
+                <span id="saveState" class="save-state">Not saved</span>
+            </div>
+
+            <div id="progressWrap" style="display:none;">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+                <div class="progress-label">
+                    <span id="progressText"></span>
+                </div>
+            </div>
+
+            <div id="treeRoot"></div>
+        </div>
+
+        <div class="bottom-row">
+            <button class="btn-text" id="addRootBtn">+ Add manually</button>
+            <button class="btn-text" id="resetAllBtn">Clear everything</button>
+        </div>
+
+        <footer id="footerText">Your plan is kept here until you choose to save it.</footer>
+    </div>
+
+    <script>
+
+    </script>
+</body>
+</html>
