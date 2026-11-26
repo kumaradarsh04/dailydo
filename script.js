@@ -1,4 +1,4 @@
-const BACKEND_BASE = 'http://127.0.0.1:5000';
+const BACKEND_BASE = 'https://dailydo-backend-8632.onrender.com';
 
 let currentUser = null;
 let tree = [];
