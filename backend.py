@@ -382,7 +382,7 @@ def organize():
     except requests.exceptions.HTTPError as e:
         return jsonify({
             "error": f"Meta AI API error: {e}",
-            "details": data
+            "details": "Unable to do so"
         }), 502
 
     except json.JSONDecodeError as e:
